@@ -44,9 +44,11 @@ class SolaryWordmark extends StatelessWidget {
   static const gap = 0.17;
   static const drop = 0.027;
 
+  static const asset = 'assets/images/wordmark.png';
+
   @override
   Widget build(BuildContext context) {
-    return Image.asset('assets/images/wordmark.png', width: width);
+    return Image.asset(asset, width: width);
   }
 }
 

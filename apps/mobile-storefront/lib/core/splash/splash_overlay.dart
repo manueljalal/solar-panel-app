@@ -23,12 +23,20 @@ class _SplashOverlayState extends State<SplashOverlay>
     duration: const Duration(milliseconds: 2300),
   );
   bool _done = false;
+  bool _started = false;
 
   @override
-  void initState() {
-    super.initState();
-    _c.forward().whenComplete(() {
-      if (mounted) setState(() => _done = true);
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_started) return;
+    _started = true;
+    // Decode the wordmark before the clock starts, so it is ready the
+    // moment it slides out instead of popping in partway through.
+    precacheImage(const AssetImage(SolaryWordmark.asset), context).whenComplete(() {
+      if (!mounted) return;
+      _c.forward().whenComplete(() {
+        if (mounted) setState(() => _done = true);
+      });
     });
   }
 
@@ -67,28 +75,10 @@ class _SplashOverlayState extends State<SplashOverlay>
     final shift = _phase(t, 0.36, 0.60); // mark slides left, word emerges
     final exit = _phase(t, 0.84, 1.0, Curves.easeInCubic);
 
-    // Centred lock-up: mark alone at first, then mark + wordmark together.
-    final mark = SizedBox.square(
-      dimension: markSize,
-      child: CustomPaint(painter: SolaryMarkPainter(progress: t)),
-    );
-    final word = ClipRect(
-      child: Align(
-        alignment: AlignmentDirectional.centerStart,
-        widthFactor: shift,
-        heightFactor: 1,
-        child: Opacity(
-          opacity: shift,
-          child: Transform.translate(
-            offset: Offset(-24 * (1 - shift), 0),
-            child: const Padding(
-              padding: EdgeInsets.only(top: markSize * SolaryWordmark.drop),
-              child: SolaryWordmark(width: wordWidth),
-            ),
-          ),
-        ),
-      ),
-    );
+    // The full lock-up is always laid out; only transforms and opacity
+    // animate (cheap, and the word is never cut off). Until the shift the
+    // row is pushed right so the mark alone sits in the centre.
+    const centreMark = (gap + wordWidth) / 2;
 
     return IgnorePointer(
       ignoring: exit > 0.5,
@@ -97,19 +87,34 @@ class _SplashOverlayState extends State<SplashOverlay>
         child: ColoredBox(
           color: Colors.white,
           child: Center(
-            child: Transform.scale(
-              scale: 1 + 0.06 * exit,
-              child: Directionality(
-                // The lock-up is a logo: always mark-then-word, even in RTL.
-                textDirection: TextDirection.ltr,
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    mark,
-                    SizedBox(width: gap * shift),
-                    word,
-                  ],
+            child: Transform.translate(
+              offset: Offset(centreMark * (1 - shift), 0),
+              child: Transform.scale(
+                scale: 1 + 0.06 * exit,
+                child: Directionality(
+                  // The lock-up is a logo: always mark-then-word, even in RTL.
+                  textDirection: TextDirection.ltr,
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      SizedBox.square(
+                        dimension: markSize,
+                        child: CustomPaint(painter: SolaryMarkPainter(progress: t)),
+                      ),
+                      const SizedBox(width: gap),
+                      Opacity(
+                        opacity: shift,
+                        child: Transform.translate(
+                          offset: Offset(-gap * (1 - shift), 0),
+                          child: const Padding(
+                            padding: EdgeInsets.only(top: markSize * SolaryWordmark.drop),
+                            child: SolaryWordmark(width: wordWidth),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ),
