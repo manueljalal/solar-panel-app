@@ -1,3 +1,5 @@
+import 'dart:async';
+import 'package:firebase_auth/firebase_auth.dart' show User;
 import 'package:flutter/material.dart';
 import '../../../../core/auth/auth_claims.dart';
 import '../../../../core/auth/auth_repository.dart';
@@ -27,23 +29,53 @@ class ApplyBanner extends StatefulWidget {
 
 class _ApplyBannerState extends State<ApplyBanner> {
   bool _isVendor = false;
+  StreamSubscription<User?>? _authSub;
 
   @override
   void initState() {
     super.initState();
-    _loadRole();
+    // Home stays alive under the tab shell, so checking once in initState
+    // left the tile on "apply" after signing in (until an app restart).
+    // Re-check on every sign-in / sign-out; the first event covers launch.
+    try {
+      _authSub = AuthRepository().authStateChanges.listen((_) => _loadRole());
+    } catch (_) {
+      // No Firebase (e.g. widget tests): the tile stays the apply card.
+    }
+  }
+
+  @override
+  void dispose() {
+    _authSub?.cancel();
+    super.dispose();
   }
 
   /// Role is a nicety for the tile's wording and destination — if claims
   /// can't be read the tile simply stays the apply card.
-  Future<void> _loadRole() async {
+  Future<bool> _loadRole() async {
     try {
       // forceRefresh: the vendor role is granted server-side AFTER sign-in, so
       // the cached token is stale right after approval.
       final claims = await AuthRepository().getClaims(forceRefresh: true);
-      if (mounted && claims.role == AppRole.vendor)
-        setState(() => _isVendor = true);
-    } catch (_) {}
+      final isVendor = claims.role == AppRole.vendor;
+      if (mounted && isVendor != _isVendor) setState(() => _isVendor = isVendor);
+      return isVendor;
+    } catch (_) {
+      return _isVendor;
+    }
+  }
+
+  /// Re-checks right before navigating, so an approval that landed while
+  /// the app was open (no sign-in change) still opens the marketplace.
+  Future<void> _open() async {
+    final isVendor = await _loadRole();
+    if (!mounted) return;
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) =>
+            isVendor ? const BulkMarketScreen() : const VendorApplyScreen(),
+      ),
+    );
   }
 
   bool get large => widget.large;
@@ -60,13 +92,7 @@ class _ApplyBannerState extends State<ApplyBanner> {
       borderRadius: BorderRadius.circular(AppRadii.card),
       child: InkWell(
         borderRadius: BorderRadius.circular(AppRadii.card),
-        onTap: () => Navigator.of(context).push(
-          MaterialPageRoute(
-            builder: (_) => _isVendor
-                ? const BulkMarketScreen()
-                : const VendorApplyScreen(),
-          ),
-        ),
+        onTap: _open,
         child: DecoratedBox(
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(AppRadii.card),

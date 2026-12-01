@@ -20,9 +20,9 @@ void main() {
     // Home is the default tab.
     expect(find.byType(SolaryLogo), findsOneWidget);
 
-    await tester.tap(navTab('Learn'));
+    await tester.tap(navTab('Courses'));
     await tester.pumpAndSettle();
-    expect(find.text('Learn'), findsWidgets); // app bar title + tab label
+    expect(find.text('Courses'), findsWidgets); // app bar title + tab label
 
     await tester.tap(navTab('Cart'));
     await tester.pumpAndSettle();

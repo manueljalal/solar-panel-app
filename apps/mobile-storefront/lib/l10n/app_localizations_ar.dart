@@ -114,7 +114,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get navHome => 'الرئيسية';
 
   @override
-  String get navLearn => 'تعلّم';
+  String get navLearn => 'الدورات';
 
   @override
   String get navCart => 'السلة';
@@ -461,7 +461,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get ordersEmptyBody => 'ستظهر طلباتك هنا عند إرسالها.';
 
   @override
-  String get learnTitle => 'تعلّم';
+  String get learnTitle => 'الدورات';
 
   @override
   String get learnArticleWattageTitle => 'اختيار القدرة الكهربائية المناسبة';
@@ -1624,4 +1624,52 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get calcPackageAdded => 'تمت إضافة الباقة إلى سلتك.';
+
+  @override
+  String get notifVendorNewOrderTitle => 'طلب جديد';
+
+  @override
+  String notifVendorNewOrderBody(Object customer, Object total) {
+    return 'قدّم $customer طلبًا ($total). أكّده في بوابة البائع.';
+  }
+
+  @override
+  String get notifVendorOrderCancelledTitle => 'تم إلغاء الطلب';
+
+  @override
+  String notifVendorOrderCancelledBody(Object customer) {
+    return 'ألغى $customer طلبه. لا داعي لتوصيله.';
+  }
+
+  @override
+  String get notifVendorNewQuoteTitle => 'طلب عرض سعر جديد';
+
+  @override
+  String notifVendorNewQuoteBody(Object customer, Object product) {
+    return 'يريد $customer سعرًا لـ $product.';
+  }
+
+  @override
+  String get notifVendorServiceTitle => 'مهمة خدمة جديدة';
+
+  @override
+  String notifVendorServiceBody(Object service) {
+    return 'تم إسناد مهمة $service إليك. اطّلع عليها في بوابة البائع.';
+  }
+
+  @override
+  String get notifApplicationApprovedTitle => 'تمت الموافقة عليك';
+
+  @override
+  String notifApplicationApprovedBody(Object business) {
+    return 'أصبح $business بائعًا على سولاري.';
+  }
+
+  @override
+  String get notifApplicationRejectedTitle => 'لم تتم الموافقة على الطلب';
+
+  @override
+  String notifApplicationRejectedBody(Object business) {
+    return 'لم تتم الموافقة على طلب $business. تحقق من بريدك الإلكتروني للتفاصيل.';
+  }
 }

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Launch screen background: the app icon's dark green, so the native
+         launch screen hands over seamlessly to the Flutter splash. -->
+    <color name="splash_background">#021B17</color>
+</resources>

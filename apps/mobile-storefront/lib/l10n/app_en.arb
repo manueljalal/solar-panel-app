@@ -42,7 +42,7 @@
     }
   },
   "navHome": "Home",
-  "navLearn": "Learn",
+  "navLearn": "Courses",
   "navCart": "Cart",
   "navOrders": "Orders",
   "navAccount": "Account",
@@ -199,7 +199,7 @@
   "ordersTitle": "Orders",
   "ordersEmptyTitle": "No orders yet",
   "ordersEmptyBody": "When you place an order it will show up here.",
-  "learnTitle": "Learn",
+  "learnTitle": "Courses",
   "learnArticleWattageTitle": "Choosing the right wattage",
   "learnArticleWattageBody": "A typical home uses 10–15 kWh per day. Divide your daily usage by your roof's peak sunlight hours (usually 4–6 in Iraq) to estimate the system size in kW. Use the Wattage calculator on Home for a quick estimate — a vendor will confirm exact sizing after a site visit, since roof angle, shading, and panel efficiency all matter.",
   "learnArticleInstallationTitle": "How installation works",
@@ -707,5 +707,17 @@
   "companiesAllTitle": "All companies",
   "calcPackagesTitle": "Recommended packages",
   "calcAddPackage": "Add package to cart",
-  "calcPackageAdded": "Package added to your cart."
+  "calcPackageAdded": "Package added to your cart.",
+  "notifVendorNewOrderTitle": "New order",
+  "notifVendorNewOrderBody": "{customer} placed an order ({total}). Confirm it in the vendor portal.",
+  "notifVendorOrderCancelledTitle": "Order cancelled",
+  "notifVendorOrderCancelledBody": "{customer} cancelled their order. You don't need to deliver it.",
+  "notifVendorNewQuoteTitle": "New quote request",
+  "notifVendorNewQuoteBody": "{customer} wants a price for {product}.",
+  "notifVendorServiceTitle": "New service job",
+  "notifVendorServiceBody": "A {service} job was assigned to you. See it in the vendor portal.",
+  "notifApplicationApprovedTitle": "You're approved",
+  "notifApplicationApprovedBody": "{business} is now a vendor on Solary.",
+  "notifApplicationRejectedTitle": "Application not approved",
+  "notifApplicationRejectedBody": "The application for {business} wasn't approved. Check your email for details."
 }

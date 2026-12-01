@@ -10,9 +10,20 @@ import '../../domain/home_banner.dart';
 /// the screen edges with rounded corners. Image-only slides are shown as-is; slides with a
 /// headline get a dark-green gradient and the headline in the app language.
 class BannerCarousel extends StatefulWidget {
-  const BannerCarousel({super.key, required this.banners});
+  const BannerCarousel({
+    super.key,
+    required this.banners,
+    this.height = 184,
+    this.inset = AppSpacing.lg,
+  });
 
   final List<HomeBanner> banners;
+
+  /// Slide height. Home/Learn use the default; B2B passes a shorter strip.
+  final double height;
+
+  /// Horizontal inset of each slide. 0 when the parent already pads.
+  final double inset;
 
   @override
   State<BannerCarousel> createState() => _BannerCarouselState();
@@ -52,7 +63,7 @@ class _BannerCarouselState extends State<BannerCarousel> {
     return Column(
       children: [
         SizedBox(
-          height: 184,
+          height: widget.height,
           width: double.infinity,
           child: PageView.builder(
             controller: _controller,
@@ -62,7 +73,7 @@ class _BannerCarouselState extends State<BannerCarousel> {
               final banner = banners[i];
               final title = banner.titleFor(lang);
               return Padding(
-                padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
+                padding: EdgeInsets.symmetric(horizontal: widget.inset),
                 child: ClipRRect(
                   borderRadius: BorderRadius.circular(18),
                   child: Stack(

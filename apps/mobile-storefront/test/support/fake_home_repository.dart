@@ -23,7 +23,8 @@ class FakeHomeRepository implements HomeRepository {
   Future<List<HomeCompany>> fetchCompanies({bool refresh = false}) async => homeCompanies;
 
   @override
-  Future<List<HomeBanner>> fetchBanners() async => withBanners ? homeBanners : const [];
+  Future<List<HomeBanner>> fetchBanners({String placement = 'home'}) async =>
+      withBanners && placement == 'home' ? homeBanners : const [];
 
   @override
   Future<List<HomeCategory>> fetchCategories() async => const [];

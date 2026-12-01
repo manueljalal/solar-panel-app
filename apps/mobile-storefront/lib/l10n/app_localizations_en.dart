@@ -115,7 +115,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get navHome => 'Home';
 
   @override
-  String get navLearn => 'Learn';
+  String get navLearn => 'Courses';
 
   @override
   String get navCart => 'Cart';
@@ -456,7 +456,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get ordersEmptyBody => 'When you place an order it will show up here.';
 
   @override
-  String get learnTitle => 'Learn';
+  String get learnTitle => 'Courses';
 
   @override
   String get learnArticleWattageTitle => 'Choosing the right wattage';
@@ -1630,4 +1630,52 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get calcPackageAdded => 'Package added to your cart.';
+
+  @override
+  String get notifVendorNewOrderTitle => 'New order';
+
+  @override
+  String notifVendorNewOrderBody(Object customer, Object total) {
+    return '$customer placed an order ($total). Confirm it in the vendor portal.';
+  }
+
+  @override
+  String get notifVendorOrderCancelledTitle => 'Order cancelled';
+
+  @override
+  String notifVendorOrderCancelledBody(Object customer) {
+    return '$customer cancelled their order. You don\'t need to deliver it.';
+  }
+
+  @override
+  String get notifVendorNewQuoteTitle => 'New quote request';
+
+  @override
+  String notifVendorNewQuoteBody(Object customer, Object product) {
+    return '$customer wants a price for $product.';
+  }
+
+  @override
+  String get notifVendorServiceTitle => 'New service job';
+
+  @override
+  String notifVendorServiceBody(Object service) {
+    return 'A $service job was assigned to you. See it in the vendor portal.';
+  }
+
+  @override
+  String get notifApplicationApprovedTitle => 'You\'re approved';
+
+  @override
+  String notifApplicationApprovedBody(Object business) {
+    return '$business is now a vendor on Solary.';
+  }
+
+  @override
+  String get notifApplicationRejectedTitle => 'Application not approved';
+
+  @override
+  String notifApplicationRejectedBody(Object business) {
+    return 'The application for $business wasn\'t approved. Check your email for details.';
+  }
 }

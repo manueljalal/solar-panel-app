@@ -62,7 +62,8 @@ class HomeRepository {
 
   /// Promo carousel slides, oldest first (the order the admin added them).
   /// The admin tool caps this at 5; the limit here is a second guard.
-  Future<List<HomeBanner>> fetchBanners() async {
+  /// [placement] is 'home' (default) or 'b2b'; Learn loads its own.
+  Future<List<HomeBanner>> fetchBanners({String placement = 'home'}) async {
     final snapshot = await _db.collection('banners').limit(20).get();
     final docs = snapshot.docs.toList()
       ..sort((a, b) {
@@ -73,7 +74,7 @@ class HomeRepository {
       });
     return docs
         .map((d) => HomeBanner.fromFirestore(d.id, d.data()))
-        .where((b) => b.imageUrl.isNotEmpty && b.placement == 'home')
+        .where((b) => b.imageUrl.isNotEmpty && b.placement == placement)
         .toList();
   }
 

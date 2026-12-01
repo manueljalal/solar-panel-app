@@ -307,7 +307,7 @@ abstract class AppLocalizations {
   /// No description provided for @navLearn.
   ///
   /// In en, this message translates to:
-  /// **'Learn'**
+  /// **'Courses'**
   String get navLearn;
 
   /// No description provided for @navCart.
@@ -913,7 +913,7 @@ abstract class AppLocalizations {
   /// No description provided for @learnTitle.
   ///
   /// In en, this message translates to:
-  /// **'Learn'**
+  /// **'Courses'**
   String get learnTitle;
 
   /// No description provided for @learnArticleWattageTitle.
@@ -3027,6 +3027,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Package added to your cart.'**
   String get calcPackageAdded;
+
+  /// No description provided for @notifVendorNewOrderTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New order'**
+  String get notifVendorNewOrderTitle;
+
+  /// No description provided for @notifVendorNewOrderBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{customer} placed an order ({total}). Confirm it in the vendor portal.'**
+  String notifVendorNewOrderBody(Object customer, Object total);
+
+  /// No description provided for @notifVendorOrderCancelledTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Order cancelled'**
+  String get notifVendorOrderCancelledTitle;
+
+  /// No description provided for @notifVendorOrderCancelledBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{customer} cancelled their order. You don\'t need to deliver it.'**
+  String notifVendorOrderCancelledBody(Object customer);
+
+  /// No description provided for @notifVendorNewQuoteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New quote request'**
+  String get notifVendorNewQuoteTitle;
+
+  /// No description provided for @notifVendorNewQuoteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{customer} wants a price for {product}.'**
+  String notifVendorNewQuoteBody(Object customer, Object product);
+
+  /// No description provided for @notifVendorServiceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New service job'**
+  String get notifVendorServiceTitle;
+
+  /// No description provided for @notifVendorServiceBody.
+  ///
+  /// In en, this message translates to:
+  /// **'A {service} job was assigned to you. See it in the vendor portal.'**
+  String notifVendorServiceBody(Object service);
+
+  /// No description provided for @notifApplicationApprovedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re approved'**
+  String get notifApplicationApprovedTitle;
+
+  /// No description provided for @notifApplicationApprovedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{business} is now a vendor on Solary.'**
+  String notifApplicationApprovedBody(Object business);
+
+  /// No description provided for @notifApplicationRejectedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Application not approved'**
+  String get notifApplicationRejectedTitle;
+
+  /// No description provided for @notifApplicationRejectedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The application for {business} wasn\'t approved. Check your email for details.'**
+  String notifApplicationRejectedBody(Object business);
 }
 
 class _AppLocalizationsDelegate

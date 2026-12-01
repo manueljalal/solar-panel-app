@@ -118,7 +118,7 @@ class AppLocalizationsCkb extends AppLocalizations {
   String get navHome => 'سەرەکی';
 
   @override
-  String get navLearn => 'فێربوون';
+  String get navLearn => 'خولەکان';
 
   @override
   String get navCart => 'سەبەتە';
@@ -464,7 +464,7 @@ class AppLocalizationsCkb extends AppLocalizations {
   String get ordersEmptyBody => 'کاتێک داواکارییەک دەنێریت لێرە دەردەکەوێت.';
 
   @override
-  String get learnTitle => 'فێربوون';
+  String get learnTitle => 'خولەکان';
 
   @override
   String get learnArticleWattageTitle => 'هەڵبژاردنی واتی گونجاو';
@@ -1643,4 +1643,52 @@ class AppLocalizationsCkb extends AppLocalizations {
 
   @override
   String get calcPackageAdded => 'پاکێجەکە خرایە سەبەتەکەت.';
+
+  @override
+  String get notifVendorNewOrderTitle => 'داواکاری نوێ';
+
+  @override
+  String notifVendorNewOrderBody(Object customer, Object total) {
+    return '$customer داواکارییەکی کرد ($total). لە پۆرتاڵی فرۆشیار پشتڕاستی بکەرەوە.';
+  }
+
+  @override
+  String get notifVendorOrderCancelledTitle => 'داواکاری هەڵوەشێنرایەوە';
+
+  @override
+  String notifVendorOrderCancelledBody(Object customer) {
+    return '$customer داواکارییەکەی هەڵوەشاندەوە. پێویست ناکات بیگەیەنیت.';
+  }
+
+  @override
+  String get notifVendorNewQuoteTitle => 'داوای نرخی نوێ';
+
+  @override
+  String notifVendorNewQuoteBody(Object customer, Object product) {
+    return '$customer نرخی $productی دەوێت.';
+  }
+
+  @override
+  String get notifVendorServiceTitle => 'کاری خزمەتگوزاری نوێ';
+
+  @override
+  String notifVendorServiceBody(Object service) {
+    return 'کارێکی $service پێت سپێردرا. لە پۆرتاڵی فرۆشیار سەیری بکە.';
+  }
+
+  @override
+  String get notifApplicationApprovedTitle => 'پەسەندکرایت';
+
+  @override
+  String notifApplicationApprovedBody(Object business) {
+    return '$business ئێستا فرۆشیارە لە سۆلاری.';
+  }
+
+  @override
+  String get notifApplicationRejectedTitle => 'داواکارییەکە پەسەند نەکرا';
+
+  @override
+  String notifApplicationRejectedBody(Object business) {
+    return 'داواکاری $business پەسەند نەکرا. ئیمەیڵەکەت بپشکنە بۆ وردەکاری.';
+  }
 }

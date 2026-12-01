@@ -4,6 +4,7 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_typography.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../bulk/presentation/bulk_market_screen.dart';
 import '../../orders/presentation/orders_screen.dart';
 import '../../services/presentation/services_screen.dart';
 import '../data/notifications_repository.dart';
@@ -121,6 +122,52 @@ class _Empty extends StatelessWidget {
         _ => (Icons.event_busy_outlined, l10n.notifServiceCancelledTitle, l10n.notifServiceCancelledBody(service)),
       };
       return (icon: icon, title: title, body: body, opens: const ServicesScreen());
+    // Vendor-side: orders, quotes and service jobs are handled in the web
+    // vendor portal, so these inform rather than open a screen.
+    case 'vendor_new_order':
+      return (
+        icon: Icons.shopping_bag_outlined,
+        title: l10n.notifVendorNewOrderTitle,
+        body: l10n.notifVendorNewOrderBody(n.param('customerName'), n.param('total')),
+        opens: null,
+      );
+    case 'vendor_order_cancelled':
+      return (
+        icon: Icons.remove_shopping_cart_outlined,
+        title: l10n.notifVendorOrderCancelledTitle,
+        body: l10n.notifVendorOrderCancelledBody(n.param('customerName')),
+        opens: null,
+      );
+    case 'vendor_new_quote':
+      return (
+        icon: Icons.request_quote_outlined,
+        title: l10n.notifVendorNewQuoteTitle,
+        body: l10n.notifVendorNewQuoteBody(n.param('customerName'), n.param('productTitle')),
+        opens: null,
+      );
+    case 'vendor_service_assigned':
+      final service = n.param('serviceType') == 'cleaning' ? l10n.serviceCleaning : l10n.serviceInstallation;
+      return (
+        icon: Icons.handyman_outlined,
+        title: l10n.notifVendorServiceTitle,
+        body: l10n.notifVendorServiceBody(service),
+        opens: null,
+      );
+    case 'vendor_application':
+      final business = n.param('businessName');
+      return status == 'approved'
+          ? (
+              icon: Icons.verified_outlined,
+              title: l10n.notifApplicationApprovedTitle,
+              body: l10n.notifApplicationApprovedBody(business),
+              opens: const BulkMarketScreen(),
+            )
+          : (
+              icon: Icons.info_outline,
+              title: l10n.notifApplicationRejectedTitle,
+              body: l10n.notifApplicationRejectedBody(business),
+              opens: null,
+            );
     default:
       return (
         icon: Icons.request_quote_outlined,

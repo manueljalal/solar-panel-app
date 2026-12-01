@@ -5,7 +5,9 @@ import '../../../core/theme/app_typography.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../../shared/widgets/category_tabs.dart';
 import '../../home/data/home_repository.dart';
+import '../../home/domain/home_banner.dart';
 import '../../home/domain/home_category.dart';
+import '../../home/presentation/widgets/banner_carousel.dart';
 import '../data/bulk_repository.dart';
 import '../domain/bulk_models.dart';
 import 'bulk_listing_form_screen.dart';
@@ -51,6 +53,9 @@ class _BulkMarketScreenState extends State<BulkMarketScreen> {
   _Sort _sort = _Sort.newest;
   List<HomeCategory> _categories = const [];
 
+  /// Admin-managed 'b2b' banners; empty (or a failed read) = no strip.
+  List<HomeBanner> _banners = const [];
+
   /// vendorId -> logo URL, from the vendor records (same source as Home's
   /// Companies row). Covers posts made before logos were saved on posts.
   Map<String, String> _logos = const {};
@@ -66,6 +71,9 @@ class _BulkMarketScreenState extends State<BulkMarketScreen> {
     // Categories are a nicety — if they fail to load the row just hides.
     _home.fetchCategories().then((value) {
       if (mounted) setState(() => _categories = value);
+    }, onError: (_) {});
+    _home.fetchBanners(placement: 'b2b').then((value) {
+      if (mounted) setState(() => _banners = value);
     }, onError: (_) {});
     _home.fetchCompanies().then((value) {
       if (mounted)
@@ -284,6 +292,19 @@ class _BulkMarketScreenState extends State<BulkMarketScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        if (_banners.isNotEmpty) ...[
+          // Shorter than Home's carousel (admin crops these 3:1) so the
+          // feed stays near the top. The feed already pads the sides.
+          LayoutBuilder(
+            builder: (context, box) => BannerCarousel(
+              key: ValueKey(_banners.map((b) => b.id).join(',')),
+              banners: _banners,
+              height: box.maxWidth / 3,
+              inset: 0,
+            ),
+          ),
+          const SizedBox(height: AppSpacing.md),
+        ],
         Row(
           children: [
             Expanded(
